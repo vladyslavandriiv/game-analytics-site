@@ -7,247 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #0b0b0e;
-    --panel: #111118;
-    --muted: #9aa4b2;
-    --accent: #4da0ff; /* blue neon */
-    --accent-2: #9b5cff; /* purple neon */
-    --glass: rgba(255,255,255,0.03);
-    --card: #13131a;
-    --glass-2: rgba(255,255,255,0.02);
-    --success: #33d69f;
-    --danger: #ff6b6b;
-    --radius: 12px;
-  }
-
-  *{box-sizing:border-box}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    background:
-      radial-gradient(800px 400px at 10% 10%, rgba(77,160,255,0.03), transparent 5%),
-      radial-gradient(600px 300px at 90% 90%, rgba(155,92,255,0.03), transparent 5%),
-      var(--bg);
-    color:#e6eef8;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    padding-bottom:40px;
-  }
-
-  /* NAVBAR */
-  .navbar{
-    position:sticky;
-    top:0;
-    z-index:50;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    padding:12px 20px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    border-bottom:1px solid rgba(255,255,255,0.03);
-    backdrop-filter: blur(6px);
-  }
-  .brand{
-    display:flex;
-    gap:12px;
-    align-items:center;
-  }
-  .logo{
-    width:44px; height:44px;
-    border-radius:10px;
-    background: linear-gradient(135deg,var(--accent),var(--accent-2));
-    box-shadow: 0 6px 20px rgba(77,160,255,0.08), inset 0 -6px 18px rgba(255,255,255,0.03);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;color:#030312;font-size:18px;
-  }
-  .title{
-    display:flex;flex-direction:column;
-    line-height:1;
-  }
-  .title .main{font-weight:700;color:#dff0ff;font-size:15px}
-  .title .sub{font-size:11px;color:var(--muted);margin-top:2px}
-
-  /* NAV MENU */
-  .nav-menu{
-    display:flex;
-    gap:14px;
-    align-items:center;
-  }
-  .nav-item{
-    padding:8px 12px;border-radius:8px;
-    color:var(--muted);font-weight:600;font-size:13px;
-    text-decoration:none;
-  }
-  .nav-item.active, .nav-item:hover{
-    color:var(--accent);
-    box-shadow: 0 6px 20px rgba(77,160,255,0.04);
-    background: linear-gradient(90deg, rgba(77,160,255,0.03), rgba(155,92,255,0.02));
-  }
-
-  /* Layout */
-  .layout{
-    display:grid;
-    grid-template-columns: 260px 1fr 300px;
-    gap:22px;
-    max-width:1300px;
-    margin:24px auto;
-    padding:0 20px;
-  }
-
-  /* SIDEBAR */
-  .sidebar{
-    background: linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));
-    border-radius:var(--radius);
-    padding:16px;
-    border:1px solid rgba(255,255,255,0.03);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    height:fit-content;
-  }
-  .sidebar h3{margin:0 0 12px 0;font-size:14px;color:var(--muted)}
-  .recent-match{
-    display:flex;gap:10px;align-items:center;margin-bottom:10px;padding:10px;border-radius:10px;
-    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-    border:1px solid rgba(255,255,255,0.02);
-  }
-  .team{
-    width:44px;height:44px;border-radius:8px;background:#0f1115;display:flex;align-items:center;justify-content:center;
-    font-weight:700;color:var(--accent);
-    box-shadow: 0 4px 12px rgba(77,160,255,0.04), inset 0 -4px 8px rgba(255,255,255,0.02);
-  }
-  .rm-right{flex:1}
-  .small{font-size:13px;color:var(--muted)}
-  .score{font-weight:800;color:#e9f5ff}
-
-  .hero-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;
-  }
-  .hero{
-    padding:8px;border-radius:8px;background:linear-gradient(180deg,var(--glass),transparent);
-    text-align:center;font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)
-  }
-  .hero b{display:block;color:#fff;font-weight:700;margin-bottom:4px}
-
-  /* RIGHT PANEL */
-  .rightbar{
-    background: linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));
-    border-radius:var(--radius);
-    padding:16px;border:1px solid rgba(255,255,255,0.03);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    height:fit-content;
-  }
-  .rank-card{
-    display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(155,92,255,0.02), rgba(77,160,255,0.02));
-    margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)
-  }
-  .rank-num{font-size:20px;font-weight:800;color:#fff}
-  .rank-meta{font-size:13px;color:var(--muted)}
-
-  /* MAIN CONTENT */
-  .main{
-    display:flex;flex-direction:column;gap:18px;
-  }
-
-  .hero-banner{
-    border-radius:14px;padding:18px;background:
-      linear-gradient(180deg, rgba(255,255,255,0.02), transparent),
-      linear-gradient(90deg, rgba(77,160,255,0.02), rgba(155,92,255,0.01));
-    border:1px solid rgba(255,255,255,0.03);
-    display:flex;gap:16px;align-items:center;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-  }
-  .hero-banner .left{flex:1}
-  .banner-title{font-weight:800;font-size:20px;color:#e8f6ff}
-  .banner-sub{color:var(--muted);margin-top:6px;font-size:13px}
-  .banner-actions{display:flex;gap:8px}
-  .btn{
-    padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));
-    color:#030312;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(77,160,255,0.06);
-    transition:transform .14s ease;
-  }
-  .btn:active{transform:translateY(1px)}
-
-  /* GRID OF CARDS */
-  .cards{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap:14px;
-  }
-  .card{
-    background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.01));
-    padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-  }
-  .card h4{margin:0 0 8px 0;font-size:14px;color:#e9faff}
-  .card .muted{color:var(--muted);font-size:13px}
-
-  .match-card{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-    border:1px solid rgba(255,255,255,0.02);
-  }
-  .match-teams{display:flex;gap:12px;align-items:center}
-  .match-teams b{font-weight:800;color:#fff}
-  .match-meta{color:var(--muted);font-size:13px}
-
-  /* WIDE SECTION */
-  .wide{
-    grid-column: 1 / -1;
-    display:flex;
-    gap:14px;
-  }
-  .panel{
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-    padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
-  }
-
-  /* search + inputs */
-  .field{display:flex;gap:8px;align-items:center}
-  input[type="text"], select{
-    background:var(--glass);border:1px solid rgba(255,255,255,0.03);
-    color:#eaf4ff;padding:10px;border-radius:10px;font-size:13px;outline:none;
-    width:100%;
-  }
-  .mini-btn{
-    padding:8px 10px;border-radius:10px;border:none;background:rgba(255,255,255,0.02);
-    color:var(--accent);font-weight:700;cursor:pointer;
-  }
-  .mini-btn:hover{background:linear-gradient(90deg, rgba(77,160,255,0.02), rgba(155,92,255,0.02))}
-
-  /* responsive */
-  @media (max-width:1100px){
-    .layout{grid-template-columns: 1fr; padding:0 16px}
-    .cards{grid-template-columns:repeat(2,1fr)}
-    .rightbar{order:3}
-    .sidebar{order:4}
-  }
-  @media (max-width:700px){
-    .cards{grid-template-columns: 1fr}
-    .banner-title{font-size:18px}
-    .nav-menu{display:none}
-  }
-
-  /* small helpers */
-  .muted-2{color:var(--muted);font-size:12px}
-  .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700}
-  .neon{
-    text-shadow: 0 4px 16px rgba(77,160,255,0.12), 0 0 10px rgba(77,160,255,0.06);
-  }
-
-  /* result cards */
-  .result-card{
-    margin-top:10px;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-    border:1px solid rgba(255,255,255,0.02);color:var(--muted);font-size:13px;
-  }
-
-  footer{
-    max-width:1300px;margin:20px auto;color:var(--muted);font-size:13px;padding:12px 20px;text-align:center;
-  }
-
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -279,7 +39,6 @@
 
   <main class="layout" role="main">
 
-    <!-- LEFT SIDEBAR -->
     <aside class="sidebar" aria-label="Left sidebar">
       <h3>Останні матчі</h3>
 
@@ -327,10 +86,8 @@
 
     </aside>
 
-    <!-- MAIN -->
     <section class="main" aria-label="Main content">
 
-      <!-- HERO BANNER -->
       <div class="hero-banner">
         <div class="left">
           <div class="banner-title neon">Сучасна аналітика матчів — Dota 2 та CS2</div>
@@ -346,10 +103,8 @@
         </div>
       </div>
 
-      <!-- GRID CARDS -->
       <div class="cards">
 
-        <!-- Card 1: Match feed -->
         <div class="card">
           <h4>Матч дня</h4>
           <div class="match-card">
@@ -373,7 +128,6 @@
           </div>
         </div>
 
-        <!-- Card 2: Player search (fake but functional UI) -->
         <div class="card">
           <h4>Пошук гравця</h4>
           <div class="muted-2">Введи ніком у полі — отримаєш демо-статистику</div>
@@ -392,7 +146,6 @@
           <div id="compareResult" class="result-card">Будь-яке порівняння повертає демо-результат.</div>
         </div>
 
-        <!-- Card 3: Form sparkline + fake graph -->
         <div class="card">
           <h4>Форма команди (спарклайн)</h4>
           <div class="muted-2">Графік форми — демо</div>
@@ -407,12 +160,10 @@
 
       </div>
 
-      <!-- WIDE PANEL: Interactive features + original 3 functions -->
       <div class="wide">
         <div class="panel" style="flex:1">
           <h4>Функції (оригінальні & нові)</h4>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px">
-            <!-- 1. Original: Filter by game (should still work) -->
             <div class="card" style="padding:12px">
               <h4>1. Фільтр за грою</h4>
               <select id="game" aria-label="Фільтр гри">
@@ -423,14 +174,12 @@
               <div id="filterResultMain" class="result-card">Оберіть гру зверху або тут.</div>
             </div>
 
-            <!-- 2. Original: Generate random match -->
             <div class="card" style="padding:12px">
               <h4>2. Випадковий матч</h4>
               <button class="btn" onclick="generateRandomMatch()">Згенерувати матч</button>
               <div id="randomResult" class="result-card">Натисни кнопку щоб згенерувати випадковий матч.</div>
             </div>
 
-            <!-- 3. Original: Search by team -->
             <div class="card" style="padding:12px">
               <h4>3. Пошук матчу за командою</h4>
               <input id="teamInput" type="text" placeholder="Введіть назву команди…" />
@@ -440,7 +189,6 @@
           </div>
         </div>
 
-        <!-- RIGHT inside wide: big stats -->
         <div class="panel" style="width:320px">
           <h4>Статистика дня</h4>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
@@ -454,7 +202,6 @@
         </div>
       </div>
 
-      <!-- FOOTER CARD: mini help -->
       <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-weight:800">Порада</div>
@@ -468,7 +215,6 @@
 
     </section>
 
-    <!-- RIGHT SIDEBAR -->
     <aside class="rightbar" aria-label="Right sidebar">
       <h3>Топ команди</h3>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
@@ -492,220 +238,6 @@
   </main>
 
   <footer>© 2025 DotaStat Demo — Інтерфейсний проект • Всі дані демо</footer>
-
-<script>
-/* --------------- Utilities --------------- */
-
-/* small helper to set text HTML safely */
-function setHTML(id, html){
-  const el = document.getElementById(id);
-  if(el) el.innerHTML = html;
-}
-
-/* --------------- Original 3 functions (preserved & working) --------------- */
-
-/* 1) Filter (both left sidebar filter and main filter should update) */
-document.getElementById("gameFilter").addEventListener("change", (e)=>{
-  const v = e.target.value;
-  updateFilterResult(v, "filterResult");
-});
-document.getElementById("game")?.addEventListener("change", (e)=>{
-  updateFilterResult(e.target.value, "filterResultMain");
-});
-function updateFilterResult(value, targetId){
-  let text = "";
-  if(value === "dota") text = "Показано матчі гри: <span style='color:var(--accent);font-weight:700'>Dota 2</span>";
-  else if(value === "cs2") text = "Показано матчі гри: <span style='color:var(--accent-2);font-weight:700'>CS2</span>";
-  else text = "Показано всі матчі (Dota 2 + CS2).";
-  setHTML(targetId, text);
-  // Mirror main and sidebar filters visually
-  if(targetId === "filterResult") {
-    // set main filter select if needed
-    const mainSelect = document.getElementById("game");
-    if(mainSelect && mainSelect.value !== value) mainSelect.value = value;
-  } else if(targetId === "filterResultMain") {
-    const side = document.getElementById("gameFilter");
-    if(side && side.value !== value) side.value = value;
-  }
-}
-
-/* 2) Random match generator */
-function generateRandomMatch(){
-  const games = ["Dota 2","CS2"];
-  const teams = ["OG","NaVi","G2","Spirit","Liquid","Vitality","Heroic","Fnatic","Tundra","VP"];
-  const game = games[Math.floor(Math.random()*games.length)];
-  const a = teams[Math.floor(Math.random()*teams.length)];
-  let b = teams[Math.floor(Math.random()*teams.length)];
-  while(b === a) b = teams[Math.floor(Math.random()*teams.length)];
-  const scoreA = Math.floor(Math.random()*3);
-  const scoreB = Math.floor(Math.random()*3);
-  const score = `${scoreA} : ${scoreB}`;
-  const content = `
-    Гра: <span style="color:var(--accent);font-weight:800">${game}</span><br>
-    Матч: <span style="font-weight:800">${a}</span> VS <span style="font-weight:800">${b}</span><br>
-    Рахунок (демо): <span style="font-weight:800">${score}</span><br>
-    Тип: <span class="muted-2">Демо-генерація — для UI</span>
-  `;
-  setHTML("randomResult", content);
-}
-
-/* 3) Search by team (simple, returns demo match) */
-function searchByTeam(){
-  const team = document.getElementById("teamInput").value.trim();
-  if(!team){
-    setHTML("searchResult","Введіть назву команди!");
-    return;
-  }
-  const demo = `
-    Результати для <span style="color:var(--accent);font-weight:800">${escapeHtml(team)}</span>:<br>
-    <ul style="margin:8px 0;padding-left:18px;color:var(--muted)">
-      <li>Матч: ${escapeHtml(team)} vs OG — 2:1</li>
-      <li>Матч: ${escapeHtml(team)} vs Spirit — 0:2</li>
-      <li>Останні 5: W L W W L (демо)</li>
-    </ul>
-  `;
-  setHTML("searchResult", demo);
-}
-
-/* escape html for small inputs */
-function escapeHtml(s){
-  if(!s) return "";
-  return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-}
-
-/* --------------- New decorative functions (UI-ish but give results) --------------- */
-
-/* searchPlayer: fake statistics shown */
-function searchPlayer(){
-  const p = document.getElementById("playerInput").value.trim();
-  if(!p){
-    setHTML("playerResult","Введіть нік гравця!");
-    return;
-  }
-  // demo random stats
-  const kda = (Math.random()*3+1).toFixed(2);
-  const gpm = Math.floor(Math.random()*800 + 300);
-  const win = Math.floor(Math.random()*30 + 40) + "%";
-  const content = `
-    Профіль: <b style="color:var(--accent)">${escapeHtml(p)}</b><br>
-    Статистика (демо):<br>
-    <div style="display:flex;gap:10px;margin-top:8px">
-      <div style="flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)"><div class="muted-2">KDA</div><div style="font-weight:800">${kda}</div></div>
-      <div style="flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)"><div class="muted-2">GPM</div><div style="font-weight:800">${gpm}</div></div>
-      <div style="flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)"><div class="muted-2">Win</div><div style="font-weight:800">${win}</div></div>
-    </div>
-    <div class="muted-2" style="margin-top:8px">Дані демо — для візуалізації інтерфейсу</div>
-  `;
-  setHTML("playerResult", content);
-}
-
-/* compareTeams: returns a fake comparison card */
-function compareTeams(){
-  const a = document.getElementById("teamA").value.trim();
-  const b = document.getElementById("teamB").value.trim();
-  if(!a || !b){
-    setHTML("compareResult","Введіть обидві команди!");
-    return;
-  }
-  const winA = Math.floor(Math.random()*40 + 30);
-  const winB = 100 - winA;
-  const html = `
-    Порівняння: <b style="color:var(--accent)">${escapeHtml(a)}</b> vs <b style="color:var(--accent-2)">${escapeHtml(b)}</b><br>
-    <div style="display:flex;gap:8px;margin-top:8px">
-      <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)"><div class="muted-2">Win%</div><div style="font-weight:800">${winA}%</div></div>
-      <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)"><div class="muted-2">Win%</div><div style="font-weight:800">${winB}%</div></div>
-    </div>
-    <div class="muted-2" style="margin-top:8px">Алгоритм: демо-рандом — для UI.</div>
-  `;
-  setHTML("compareResult", html);
-}
-
-/* quick filter from rightbar */
-function applyQuick(val){
-  document.getElementById("gameFilter").value = val;
-  updateFilterResult(val, "filterResult");
-  updateFilterResult(val, "filterResultMain");
-}
-
-/* demo export download */
-function downloadDemoJSON(){
-  const data = {
-    meta: {app:"DotaStat Demo", date: new Date().toISOString()},
-    demo: {players:10, matches:5}
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'dota_demo_data.json';
-  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-}
-
-/* --------------- little canvas sparkline (formChart) --------------- */
-function drawFormChart(){
-  const canvas = document.getElementById("formChart");
-  if(!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width; const h = canvas.height;
-  ctx.clearRect(0,0,w,h);
-
-  // generate fake form points
-  const points = Array.from({length:12}, ()=> Math.random()*0.6 + 0.2); // 0.2..0.8
-  // background gradient
-  const grad = ctx.createLinearGradient(0,0,0,h);
-  grad.addColorStop(0, "rgba(77,160,255,0.06)");
-  grad.addColorStop(1, "rgba(155,92,255,0.02)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0,0,w,h);
-
-  // draw line
-  ctx.beginPath();
-  points.forEach((p,i)=>{
-    const x = (i/(points.length-1))* (w-20) + 10;
-    const y = h - (p*(h-30)) - 10;
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  });
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-  ctx.lineWidth = 2.2;
-  ctx.stroke();
-
-  // draw area under curve
-  ctx.lineTo(w-10,h-10);
-  ctx.lineTo(10,h-10);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(77,160,255,0.06)';
-  ctx.fill();
-
-  // draw dots
-  points.forEach((p,i)=>{
-    const x = (i/(points.length-1))* (w-20) + 10;
-    const y = h - (p*(h-30)) - 10;
-    ctx.beginPath();
-    ctx.arc(x,y,3.2,0,Math.PI*2);
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.fill();
-  });
-}
-drawFormChart();
-
-/* initialize some default UI states */
-updateFilterResult(document.getElementById("gameFilter").value, "filterResult");
-updateFilterResult(document.getElementById("game").value || 'all', "filterResultMain");
-
-/* handle enter key for team search and player search */
-document.getElementById("teamInput").addEventListener("keydown", function(e){
-  if(e.key === "Enter"){ searchByTeam(); }
-});
-document.getElementById("playerInput").addEventListener("keydown", function(e){
-  if(e.key === "Enter"){ searchPlayer(); }
-});
-
-/* small tooltip-ish on nav items (just visual) */
-document.querySelectorAll('.nav-item').forEach(i=>{
-  i.addEventListener('mouseover', ()=> i.style.transform='translateY(-2px)');
-  i.addEventListener('mouseout', ()=> i.style.transform='translateY(0px)');
-});
-
-/* End script */
-</script>
+<script src="main.js"></script>
 </body>
 </html>
